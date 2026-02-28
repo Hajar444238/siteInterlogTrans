@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Interlog Trans - Nos Services de Transport</title>
+    <style>
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 80px;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .logo img {
+            height: 70px; 
+            width: 70;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+            background: transparent; /* Supprime tout fond */
+            mix-blend-mode: multiply;
+            transform: scale(1.5);
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #172554;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-left: auto; 
+            margin-right: auto; 
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: color 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-links a.active {
+            color: #2563eb;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2563eb;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .header-cta {
+            background-color: #172554;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .header-cta:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        /* Contenu principal */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 2rem 50px;
+        }
+
+        .service-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .service-header h1 {
+            font-size: 2.8rem;
+            color: #172554;
+            margin-bottom: 1rem;
+        }
+
+        .service-header p {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Cartes de services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-card-img img {
+            transform: scale(1.1);
+        }
+
+        .service-card-content {
+            padding: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #172554;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            margin-top: 1.5rem;
+            list-style: none;
+        }
+
+        .service-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-features li::before {
+            content: "✓";
+            color: #2563eb;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Section avantages */
+        .advantages {
+            background: #172554;
+            color: white;
+            padding: 5rem 2rem;
+            margin: 5rem 0;
+            border-radius: 10px;
+        }
+
+        .advantages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .advantages h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .advantage-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .advantage-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .advantage-item h3 span {
+            margin-right: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        /* CTA */
+        .service-cta {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .service-cta h2 {
+            font-size: 2rem;
+            color: #172554;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-cta button {
+            display: inline-block;
+            background: #172554;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #172554;
+        }
+
+        .service-cta button:hover {
+            background: transparent;
+            color: #172554;
+        }
+
+         .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+     
+/*notre composition de parc*/
+.solutions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.solution {
+    position: relative;
+    overflow: hidden;
+}
+
+.solution img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.solution:hover img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    color: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-family: sans-serif;
+}
+
+.number {
+    font-size: 3rem;
+    font-weight: bold;
+    opacity: 0.5;
+}
+
+.overlay p {
+    margin: 5px 0 0;
+    font-size: 1rem;
+}
+
+/*comment ca marche*/
+.process-section {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.process-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.process-section .process-steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+}
+
+.process-section .step {
+    flex: 1;
+    text-align: center;
+    max-width: 320px;
+}
+
+.process-section .step-number {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.process-section .step-number span {
+    font-size: 24px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.process-section .step-content h2 {
+    color: #4c1d95;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.process-section .step-content p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.process-section .arrow {
+    flex: 0 0 100px;
+    height: 50px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.process-section .arrow svg {
+    width: 100%;
+    height: 50px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .process-section .process-steps {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .process-section .arrow {
+        transform: rotate(90deg);
+        margin: 20px 0;
+    }
+    
+    .process-section .step {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .process-section .step-content h2 {
+        font-size: 22px;
+    }
+}
+
+
+/*comment ca marche?*/
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #2c3e50;
+}
+
+.process-container {
+    position: relative;
+    margin-top: 50px;
+}
+
+.process-line {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 80px;
+}
+
+.process-line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: #ddd;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.process-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 4px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #999;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.process-step.active {
+    border-color: #3498db;
+    color: #3498db;
+    background-color: #fff;
+}
+
+.process-step.completed {
+    border-color: #ccb22e;
+    background-color: #ccb22e;
+    color: #fff;
+}
+
+.process-step::after {
+    content: attr(data-step);
+}
+
+.process-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.label {
+    width: 22%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}    
+
+/*footer*/
+
+:root {
+    --dark-color: #2c3e50;
+    --primary-color: #5978b6;
+}
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        
+        
+        .footer-container .footer-column img {
+            height: 150px; 
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 1rem;
+
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+.contact-label {
+    font-size: 0.9rem;
+    font-weight: 1000;
+    color: white; 
+    margin-bottom: 0.2rem;
+}
+
+.footer-column p {
+    margin-bottom: 0.8rem;
+    color: #bdc3c7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-column p i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.footer-column img {
+    margin-bottom: 0.5rem;
+}
+
+.footer-column p.description {
+    margin-top: 0.5rem;
+}
+.footer-bottom a {
+    color: #ffffff; 
+    text-decoration: none; 
+    transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: var(--primary-color); 
+}
+
+
+
+/*obligations*/
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+            <img src="images/354977977_279163651247304_5514745289828467982_n-removebg-preview (2).png"
+            alt="Interlog Trans Logo" >                <span class="logo-text"></span>
+            </div>
+            <div class="nav-right">
+            <ul class="nav-links">
+                <a href="interlog.html">Accueil</a>
+                <a href="services.html">Services</a>
+                <a href="À Propos.html">À Propos</a>
+                <a href="News.html">News</a>
+                <a href="contact.php">Contact</a>
+            </ul>
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- Contenu principal -->
+    <main>
+        <section class="service-header">
+            <h1 class="animated-title">Nos Services</h1>
+            <p>Nous assurons le transport national et international en offrant des prestations adaptées aux besoins de chaque client, que ce soit pour des marchandises générales, des produits sensibles ou des solutions logistiques spécifiques.</p>
+        </section>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://thumbs.dreamstime.com/b/semi-trucks-lined-up-loading-dock-sunset-ready-cargo-transport-delivery-row-parked-bathed-warm-glow-372353443.jpg" alt="Transport National">
+                </div>
+                <div class="service-card-content">
+                    <h3>Solutions Globales de Transport</h3>
+                    <p>Solutions complètes pour le transport de marchandises à travers tout le Maroc avec une flotte moderne et sécurisée.</p>
+                    
+                    <ul class="service-features">
+                        <li>Couverture nationale complète</li>
+                        <li>Flotte de 50 véhicules modernes</li>
+                        <li>Suivi GPS en temps réel</li>
+                        <li>Livraisons express disponibles</li>
+                        <li>Service client disponible 24/7</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://www.yandellcompanies.com/sites/default/files/styles/page_header_landscape_medium/public/images/paragraph-page-header-jumbotron/field-header-background-image/transportation-page-header-background.jpg.jpg?itok=GVZ2m3bS"
+                     alt="Transport International">
+                </div>
+                <div class="service-card-content">
+                    <h3>Services Logistiques et Fret</h3>
+                    <p>Expertise en transport transfrontalier vers l'Europe et l'Afrique avec gestion des formalités douanières.</p>
+                    
+                    <ul class="service-features">
+                        <li>Export/Import Europe-Afrique</li>
+                        <li>Gestion des formalités douanières</li>
+                        <li>Conteneurs réfrigérés disponibles</li>
+                        <li>Transit rapide par Tanger Med</li>
+                        <li>Assurance marchandise incluse</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://thumbs.dreamstime.com/b/row-container-trucks-parked-parking-lot-big-rig-shipping-cargo-logistics-truck-economy-business-transport-road-import-365979174.jpg"
+                     alt="Logistique">
+                </div>
+                <div class="service-card-content">
+                    <h3>Solutions Logistiques</h3>
+                    <p>Services intégrés de stockage, manutention et distribution pour optimiser votre chaîne d'approvisionnement.</p>
+                    
+                    <ul class="service-features">
+                        <li>Entrepôts sécurisés à Tanger</li>
+                        <li>Gestion des stocks informatisée</li>
+                        <li>Préparation de commandes</li>
+                        <li>Cross-docking disponible</li>
+                        <li>Zone de transit douanier</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://starlogisticsinc.com/filesystem/star-logistics/Subpage-Heros/subpage-hero.jpg" alt="Transport Spécialisé">
+                </div>
+                <div class="service-card-content">
+                    <h3>Transport SpécialiséTransport Multimodal et Optimisé</h3>
+                    <p>Solutions adaptées pour les marchandises sensibles, volumineuses ou nécessitant des conditions particulières.</p>
+                    
+                    <ul class="service-features">
+                        <li>Transport frigorifique</li>
+                        <li>Convois exceptionnels</li>
+                        <li>Marchandises dangereuses (ADR)</li>
+                        <li>Véhicules équipés de hayons</li>
+                        <li>Escorte policière si nécessaire</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://thumbs.dreamstime.com/b/talking-warehouse-workers-forklift-working-site-loading-dock-industrial-moving-vehicle-teamwork-together-312760448.jpg"
+                     alt="Transport Express">
+                </div>
+                <div class="service-card-content">
+                    <h3>Service Express</h3>
+                    <p>Livraisons urgentes avec garantie de délai pour répondre à vos impératifs les plus stricts.</p>
+                    
+                    <ul class="service-features">
+                        <li>Livraison en 24h au Maroc</li>
+                        <li>72h vers l'Europe du Sud</li>
+                        <li>Service dédié 24/7</li>
+                        <li>Suivi en temps réel</li>
+                        <li>Garantie de délai ou remboursement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="https://plus.unsplash.com/premium_photo-1682144324433-ae1ee89a0238?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bG9naXN0aWMlMjB0cnVja3xlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Consulting Logistique">
+                </div>
+                <div class="service-card-content">
+                    <h3>Consulting Logistique</h3>
+                    <p>Optimisez votre supply chain avec nos experts qui analysent et améliorent vos flux logistiques.</p>
+                    
+                    <ul class="service-features">
+                        <li>Audit de votre logistique</li>
+                        <li>Solutions sur mesure</li>
+                        <li>Formation de vos équipes</li>
+                        <li>Réduction des coûts</li>
+                        <li>Accompagnement personnalisé</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+<br>
+<br>
+        <!--composition de notre parc-->
+
+<section class="service-header">
+        <h1 class="animated-title">Composition de Notre Parc</h1>
+        <p>Chaque véhicule, une réponse à vos exigences logistiques</p>
+</section>
+<section class="solutions">
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a8f3a80fd440ab0f9d38_39b36373-44f1-4ded-94da-114a9f95f6e9-p-500.jpg" alt="Automobile">
+        <div class="overlay">
+            <span class="number">01</span>
+            <p><strong>Fourgon compact</strong></p>
+        </div>
+    </div>
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a99cedda5c56b21d767a_ce5a083c-f133-4380-b3df-3358b75ee55d-p-500.jpg" alt="Textile">
+        <div class="overlay">
+            <span class="number">02</span>
+            <p><strong>Grand fourgon</strong></p>
+        </div>
+    </div>
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a99cc014c7ec0ceecdef_856b8fc4-9cb3-4490-8fac-234e3ad0e653-p-500.jpg" alt="Intelligentes">
+        <div class="overlay">
+            <span class="number">03</span>
+            <p><strong>Camion porteur</strong></p>
+        </div>
+    </div>
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a99cbb7d50fe5b6c45f0_15c7ff76-4858-4d16-937b-6ec9eb1eb544-p-500.jpg" alt="Logistique">
+        <div class="overlay">
+            <span class="number">04</span>
+            <p><strong>Camion fourgon</strong></p>
+        </div>
+    </div>
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a99cc89452083c951cff_1d3dddb9-60e5-48c3-ac28-96553d736472-p-500.jpg" alt="FTL">
+        <div class="overlay">
+            <span class="number">05</span>
+            <p><strong>Camion porteur</strong></p>
+        </div>
+    </div>
+    <div class="solution">
+        <img src="https://cdn.prod.website-files.com/6717ed3aeab211885539e33b/6776a99c903cedb8e804bba8_fe3f7fd4-db87-4317-b557-89dc309cad86-p-500.jpg" alt="Groupage">
+        <div class="overlay">
+            <span class="number">06</span>
+            <p><strong>Ensemble Routier</strong></p>
+        </div>
+    </div>
+</section>
+
+<br>
+<br>
+
+<!--comment ca marhe?-->
+<section>
+<div class="container">
+        <h1>Comment ça marche</h1>
+    <div class="process-section">
+    <div class="container">
+        <div class="process-steps">
+            <!-- Étape 1 -->
+            <div class="step">
+                <div class="step-number">
+                    <span>01</span>
+                </div>
+                <div class="step-content">
+                    <h2>Obtenir un devis</h2>
+                    <p>Recevez une estimation personnalisée pour planifier votre projet efficacement.</p>
+                </div>
+            </div>
+
+            <!-- Flèche 1 -->
+            <div class="arrow arrow-1">
+                <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                                refX="10" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#9CA3AF" />
+                        </marker>
+                    </defs>
+                    <path d="M10 25 Q50 10 90 25" stroke="#9CA3AF" stroke-width="2" 
+                          fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead)" />
+                </svg>
+            </div>
+
+            <!-- Étape 2 -->
+            <div class="step">
+                <div class="step-number">
+                    <span>02</span>
+                </div>
+                <div class="step-content">
+                    <h2>Soutien continu</h2>
+                    <p>Bénéficiez d’un accompagnement constant pour assurer la réussite de votre projet.</p>
+                </div>
+            </div>
+
+            <!-- Flèche 2 -->
+            <div class="arrow arrow-2">
+                <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 25 Q50 10 90 25" stroke="#9CA3AF" stroke-width="2" 
+                          fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead)" />
+                </svg>
+            </div>
+
+            <!-- Étape 3 -->
+            <div class="step">
+                <div class="step-number">
+                    <span>03</span>
+                </div>
+                <div class="step-content">
+                    <h2>Se détendre</h2>
+                    <p>Profitez de la tranquillité d’esprit, tout est pris en charge pour vous.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+</section>
+
+
+
+<!-- valeur qui quident chaque decision -->
+        <section class="advantages">
+            <div class="advantages-container">
+                <h2>Les valeurs qui guident chaque décision</h2>
+                
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <h3><span>💡</span> Innovation</h3>
+                        <p>Favoriser la créativité, l’amélioration continue et des approches modernes pour des solutions de transport toujours plus efficaces.</p>
+                    </div>
+                    
+                    <div class="advantage-item">
+                        <h3><span>🏆</span>Excellence</h3>
+                        <p>Engagement à fournir des services de transport de haute qualité, en assurant une expérience client exceptionnelle et des solutions fiables.</p>
+                    </div>
+                    
+                    <div class="advantage-item">
+                        <h3><span>🛡️</span>Intégrité</h3>
+                        <p>Promouvoir l'honnêteté, la transparence et l'éthique dans toutes nos actions, pour bâtir une relation de confiance avec nos clients.</p>
+                    </div>
+                    
+                    <div class="advantage-item">
+                        <h3><span>🧑‍🤝‍🧑</span> Travail d’équipe</h3>
+                        <p>Encourager la synergie et la coopération entre les membres de notre équipe, en valorisant la collaboration et les réussites collectives.</p>
+                    </div>
+                    
+                    <div class="advantage-item">
+                        <h3><span>📅</span> Engagement</h3>
+                        <p>Dévouement inébranlable à respecter nos promesses et atteindre nos objectifs, assurant ainsi la confiance et le succès de nos clients.</p>
+                    </div>
+                    
+                    <div class="advantage-item">
+                        <h3><span>🏅</span>Reconnaissance</h3>
+                        <p>Reconnaître et valoriser les contributions et succès individuels et collectifs de notre équipe, pour une progression constante</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="service-cta">
+            <h2>Prêt à simplifier votre logistique ?</h2>
+            <button onclick="window.location.href='contact.php'">Demander un devis personnalisé</button>
+        </section>
+    </main>
+
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+            <img src="images/logoInterlogRemoved.png" class="footer-logo" alt="Interlog Trans Logo" >
+            <span class="logo-text"></span>                
+            <p>Interlog Trans est une entreprise spécialisée <br>dans les solutions logistiques innovantes pour <br>simplifier et optimiser vos transports et vos <br>livraisons.</p>
+                
+                <div class="social-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    <a href="https://ma.linkedin.com/company/interlog-trans" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/interlog.trans/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+
+                <p class="contact-label">Visitez-nous</p>
+                <p><i class="fas fa-map-marker-alt"></i> GZENAYA-Route de Rabat Km 12 Lot  Zouhor  N° 9 TANGER, MAROC</p>
+
+                <p class="contact-label">Appelez-nous</p>
+                <p><i class="fas fa-phone"></i> +212 6 61 81 27 58 <br> +212 6 77 16 87 41</p>
+
+                <p class="contact-label">Écrivez-nous</p>
+                <p><i class="fas fa-envelope"></i> contact@interlogtrans.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 INTERLOG TRANS. Tous droits réservés. | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation des cartes au chargement
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                card.style.opacity = '1';
+            });
+            
+            // Effet de parallaxe sur les images
+            const serviceCardImages = document.querySelectorAll('.service-card-img img');
+            
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.pageYOffset;
+                
+                serviceCardImages.forEach(image => {
+                    image.style.transform = `translateY(${scrollPosition * 0.1}px)`;
+                });
+            });
+            
+           
+            // Animation des avantages au survol
+            const advantageItems = document.querySelectorAll('.advantage-item');
+            
+            advantageItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+
+        //js pour comment ca marche
+        document.addEventListener('DOMContentLoaded', function() {
+        const steps = document.querySelectorAll('.process-step');
+    
+    // Pour cet exemple, nous allons animer les étapes une par une
+    // Dans un cas réel, vous pourriez déclencher cela en fonction d'événements
+    
+    function animateSteps() {
+        steps.forEach((step, index) => {
+            setTimeout(() => {
+                step.classList.add('active');
+                
+                // Après un délai, marquer comme complété
+                setTimeout(() => {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                }, 1000);
+            }, index * 800);
+        });
+    }
+    
+    // Démarrer l'animation après 1 seconde
+    setTimeout(animateSteps, 1000);
+    
+    // Réinitialiser l'animation au clic pour la démo
+    document.addEventListener('click', function() {
+        steps.forEach(step => {
+            step.classList.remove('active', 'completed');
+        });
+        animateSteps();
+    });
+});
+
+</script>
+</body>
+</html>

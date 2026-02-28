@@ -1,0 +1,1675 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interlog Trans - Expert en Transport Routier National et International</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+       
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height:80px;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: none;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        } 
+
+.header-cta {
+    background-color: #172554;
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.header-cta:hover {
+    background-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/*header*/
+        .logo {
+            margin-right: auto;
+             padding-left: 0;
+             transform: translateX(-1rem);
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .logo img {
+             height: 70px; 
+            width: 70;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+            background: transparent; 
+            mix-blend-mode: multiply;
+            transform: scale(1.5);
+            margin-right: 15px;
+        }
+
+        .logo img:hover {
+            transform: scale(1.25); 
+        }  
+
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #172554;
+            letter-spacing: -0.5px;
+            font-style: italic;
+            transition: transform 0.3s ease;
+            position: relative;
+            top: 5px; 
+        }
+
+        .logo:hover .logo-text {
+            transform: scale(1.15); 
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+             color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem; 
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Nouvelle Section Photos Bleues */
+        .blue-photos {
+            display: flex;
+            height: 60vh;
+            margin-top: 80px; 
+        }
+
+        .photo-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-column:hover {
+            flex: 1.5;
+        }
+
+        .photo-item {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .photo-item:hover {
+            flex: 1.2;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            z-index: 1;
+        }
+
+        .photo-content {
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .photo-item:hover .photo-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.pexels.com/photos/93398/pexels-photo-93398.jpeg?cs=srgb&dl=pexels-500photos-com-15338-93398.jpg&fm=jpg');
+            background-size: 100% 100%;
+            background-repeat: no-repeat; 
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(23, 37, 84, 0.5);  /* Bleu foncé avec 40% d'opacité */
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content .cta-button {
+            margin-top: 20rem;
+}
+
+        .hero-content h1 {
+            font-size: 5em;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            letter-spacing: 2px;
+            color:white; 
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            white-space: normal;
+            word-break: keep-all;
+        }
+    
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            background-color: white;
+            color: #2563eb;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .definition {
+            padding: 60px 2rem;
+            background-color: #f8fafc;
+        }
+    
+    .definition-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .definition-content h2 {
+        font-size: 2.2rem;
+        color: #172554;
+        margin-bottom: 1.5rem;
+    }
+    
+    .definition-content p {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 2rem;
+        line-height: 1.8;
+    }
+    
+    .definition-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .containe {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+.card {
+  background-color: #ffffff; 
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  width: 250px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card i {
+  font-size: 40px;
+  color: #172554; 
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  color: gris;
+}
+
+.card {
+  outline: none;
+}
+
+.card:hover {
+  background-color: #e0f0ff; 
+  border: none; 
+  cursor: pointer;
+}
+
+/* Services Section */
+        .services {
+            padding: 80px 2rem;
+            background-color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #172554;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border-left: 4px solid #2563eb;
+        }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #172554 0%, #3b82f6 100%);
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+       .service-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 15px 30px rgba(37, 98, 235, 0.2);
+        border-left: 4px solid transparent;
+    }
+
+    .service-card:hover::before {
+        opacity: 1;
+    }
+    
+    .service-card:hover .service-icon {
+        background-color: white;
+        color: #2563eb;
+        transform: rotate(10deg) scale(1.2);
+    }
+    
+    .service-card:hover h3,
+    .service-card:hover p {
+        color: white;
+    }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .service-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #2563eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 80px 2rem;
+            background-color: white;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 2rem;
+            background-color: #f8fafc;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .why-choose {
+            padding: 80px 2rem;
+            background-color: #f8fafc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+/* Style unifié pour TOUTES les icônes (Définition inclus) */
+.feature-icon, 
+.service-icon,
+.feature-item .feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #2563eb; /* Bleu par défaut */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: white; /* Texte blanc par défaut */
+}
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+     .feature-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #172554 0%, #3b82f6 100%);
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    
+    .feature-item:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 15px 20px rgba(37, 98, 235, 0.2);
+    }
+    
+    .feature-item:hover::before {
+        opacity: 1;
+    }
+    
+    .feature-item:hover .feature-icon {
+        background-color: white;
+        color: #2563eb;
+        transform: rotate(10deg) scale(1.2);
+    }
+    
+    .feature-item:hover h4,
+    .feature-item:hover p {
+        color: white;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background-color: #2563eb; 
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        color: white; 
+    }
+
+        .feature-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .feature-content p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+
+        /*notreEquipe*/
+        .team-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+.team-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-section .section-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    color: #2d5a7b;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.team-section .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #4A90E2, #67B8E3);
+    border-radius: 2px;
+}
+
+.team-section .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.team-section .team-member {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.team-section .team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.team-section .member-photo {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    background: linear-gradient(135deg, #4A90E2, #67B8E3);
+}
+
+.team-section .member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.team-section .team-member:hover .member-photo img {
+    transform: scale(1.05);
+}
+
+.team-section .linkedin-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.team-section .team-member:hover .linkedin-overlay {
+    opacity: 1;
+}
+
+.team-section .linkedin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    color: #0077B5;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.team-section .linkedin-btn:hover {
+    background: #0077B5;
+    color: white;
+    transform: scale(1.1);
+}
+
+.team-section .linkedin-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+.team-section .member-info {
+    padding: 30px 25px;
+    text-align: center;
+    background: white;
+}
+
+.team-section .member-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2d5a7b;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.team-section .member-info .position {
+    font-size: 16px;
+    color: #64748b;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .team-section {
+        padding: 60px 15px;
+    }
+    
+    .team-section .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    
+    .team-section .team-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0;
+    }
+    
+    .team-section .member-photo {
+        height: 300px;
+    }
+    
+    .team-section .member-info {
+        padding: 25px 20px;
+    }
+    
+    .team-section .member-info h3 {
+        font-size: 20px;
+    }
+    
+    .team-section .member-info .position {
+        font-size: 15px;
+    }
+    }
+
+@media (max-width: 480px) {
+    .team-section .section-title {
+        font-size: 28px;
+    }
+    
+    .team-section .team-grid {
+        gap: 25px;
+    }
+    
+    .team-section .member-photo {
+        height: 280px;
+    }
+}
+/* Première ligne avec 3 colonnes */
+.team-grid.top-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 50px;
+    justify-content: center; /* centre les 3 cartes */
+}
+
+/* Deuxième ligne avec 4 colonnes */
+.team-grid.bottom-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    justify-content: center; 
+}
+    
+
+/* Footer */
+:root {
+    --dark-color: #2c3e50;
+    --primary-color: #5978b6;
+}
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        
+        
+        .footer-container .footer-column img {
+            height: 150px; 
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-column img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 1rem;
+
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+        }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #bdc3c7;
+    font-size: 0.9rem;
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    font-weight: 1000;
+    color: white; 
+    margin-bottom: 0.2rem;
+}
+
+.footer-column p {
+    margin-bottom: 0.8rem;
+    color: #bdc3c7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-column p i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.footer-column img {
+    margin-bottom: 0.5rem;
+}
+
+.footer-column p.description {
+    margin-top: 0.5rem;
+}
+
+.footer-bottom a {
+    color: #ffffff; 
+    text-decoration: none; 
+    transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: var(--primary-color); 
+}
+            
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+/* Style pour la barre de recherche */
+.search-container {
+    margin-left: auto;
+    padding: 0 1rem;
+}
+
+.search-input {
+    padding: 0.6rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 25px;
+    font-size: 1rem;
+    width: 200px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+    width: 250px;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+.search-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: -1px;
+    color: #64748b;
+    transition: color 0.3s ease;
+}
+
+
+.search-button:hover {
+    color: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-container {
+        width: 100%;
+        order: 3;
+        padding: 1rem 0;
+    }
+    
+    .search-input {
+        width: 100%;
+    }
+    
+    .search-input:focus {
+        width: 100%;
+    }
+}
+
+ /* pic Hero */
+        .pic {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://c8.alamy.com/comp/2J16CDD/some-trucks-are-parked-in-the-parking-lot-next-to-the-logistics-warehouse-many-trucks-are-lined-up-in-the-logistics-transport-parking-lot-2J16CDD.jpg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 8rem 1rem;
+        }
+        
+        .pic h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+  
+        .design {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        
+
+</style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+         <div class="logo">
+            <img src="images/354977977_279163651247304_5514745289828467982_n-removebg-preview (2).png" alt="Interlog Trans Logo" >                
+            <span class="logo-text"></span>
+            </div>
+            <div class="nav-right">
+            <ul class="nav-links">
+                <i><a href="interlog.html">Accueil</a></i>
+                <i><a href="services.html">Services</a></i>
+                <i><a href="À Propos.html">À Propos</a></i>
+                <i><a href="News.html">News</a></i>
+                <i><a href="contact.php">Contact</a></i>
+            </ul>
+            <button class="header-cta" onclick="window.location.href='contact.php'">Demander un Devis</button>
+            </div>
+            <div class="search-container">
+            <form action="search.html" method="get">
+            <input type="text" placeholder="Rechercher..." name="q" class="search-input">
+            <button type="submit" class="search-button">
+            <i class="fas fa-search"></i>
+            </button>
+            </form>
+        </div>
+        </nav>
+    </header>
+
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+      <div class="hero-row">
+        <h1 id="animated-title"></h1>
+      </div>
+    </div>
+</section>
+
+
+<!-- Definition Section -->
+<section class="definition">
+    <div class="container">
+        <div class="definition-content fade-in">
+            <h2>Votre Partenaire de Confiance Pour le Transport National et International</h2>
+            <p>INTERLOG Trans SARL est une entreprise familiale spécialisée dans le transport et la logistique, fondée en 2019. Grâce à une croissance continue, nous avons renforcé notre position sur le marché en développant notre chiffre d’affaires et en investissant dans un parc de matériel performant. Aujourd’hui, nous comptons une équipe d’une trentaine de collaborateurs qualifiés, évoluant dans un cadre juridique et social sain, garantissant professionnalisme et excellence opérationnels.</p>
+            <div class="definition-features">
+                <div class="containe">
+                    <div class="card">
+                        <i class="fas fa-briefcase"></i>
+                        <p>Expérience<br>et Expertise</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-truck"></i>
+                        <p>Une flotte moderne<br>et performante</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-star"></i>
+                        <p>Engagement<br>envers l’excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title fade-in">Nos Services</h2>
+            <p class="section-subtitle fade-in">Des solutions complètes de transport et logistique adaptées à vos besoins</p>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-truck-moving"></i></div>
+                    <h3>Transport Routier National</h3>
+                    <p>Solutions de transport fiables à travers tout le territoire marocain avec une flotte moderne et sécurisée. Livraisons rapides et suivi en temps réel de vos marchandises.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-plane-departure"></i></div>
+                    <h3>Transport International</h3>
+                    <p>Expertise en transport international avec couverture européenne et africaine complète. Gestion des formalités douanières et documentation internationale.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fas fa-boxes"></i></div>
+                    <h3>Solutions Logistiques</h3>
+                    <p>Services logistiques intégrés incluant stockage, distribution et gestion optimisée de votre chaîne d'approvisionnement pour maximiser l'efficacité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- pic Section -->
+    <section class="pic">
+        <div class="design">
+            <h1>Service de transport fluide, connecté au monde entier</h1>
+        </div>
+    </section>
+
+    
+
+    <!-- Video Section -->
+    <section class="video-section">
+    <div class="container">
+        <h2 class="section-title fade-in">Découvrez Notre Expertise</h2>
+        <p class="section-subtitle fade-in">Une présentation de nos services et de notre flotte moderne</p>
+        <div class="video-container fade-in">
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.instagram.com/reel/DFfyJB2g8yA/embed" 
+                    width="400" 
+                    height="600" 
+                    frameborder="0" 
+                    scrolling="no" 
+                    allowtransparency="true">
+                </iframe>
+            </div>
+            <p style="color: #64748b; margin-top: 1rem;"></p>
+        </div>
+    </div>
+</section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in">Notre Flotte et Nos Installations</h2>
+            <p class="section-subtitle fade-in">Découvrez nos véhicules et infrastructures modernes</p>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="data:image/jpeg;base64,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" 
+                    alt="Camion moderne Interlog Trans">
+                    <div class="gallery-overlay">
+                        <h4>Flotte Moderne</h4>
+                        <p>Camions dernière génération équipés de GPS et systèmes de sécurité avancés</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Transport international">
+                    <div class="gallery-overlay">
+                        <h4>Transport International</h4>
+                        <p>Solutions de transport vers l'Europe et l'Afrique avec documentation complète</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="data:image/jpeg;base64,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" alt="Entrepôt logistique">
+                    <div class="gallery-overlay">
+                        <h4>Centre Logistique</h4>
+                        <p>Entrepôts modernes avec systèmes de gestion automatisés</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Équipe professionnelle">
+                    <div class="gallery-overlay">
+                        <h4>Équipe Experte</h4>
+                        <p>30 professionnels qualifiés au service de vos besoins logistiques</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4eX_yy8wKwbSxRc9YIbiD8OLbFdKP3WwHfw&s" alt="Port de Tanger">
+                    <div class="gallery-overlay">
+                        <h4>Position Stratégique</h4>
+                        <p>Basés à Tanger, porte d'entrée entre l'Afrique et l'Europe</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Technologie de suivi">
+                    <div class="gallery-overlay">
+                        <h4>Technologie Avancée</h4>
+                        <p>Suivi GPS en temps réel et systèmes de communication modernes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title fade-in">Pourquoi Nous Choisir</h2>
+            <p class="section-subtitle fade-in">Les avantages qui font la différence</p>
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-content">
+                        <h4>Fiabilité Garantie</h4>
+                        <p>Respect des délais et sécurité optimale de vos marchandises</p>
+                    </div>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="feature-content">
+                        <h4>Réactivité</h4>
+                        <p>Service client disponible 24/7 et solutions rapides</p>
+                    </div>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="feature-content">
+                        <h4>Solutions Personnalisées</h4>
+                        <p>Adaptation à vos besoins spécifiques et contraintes</p>
+                    </div>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <div class="feature-content">
+                        <h4>Sécurité Maximale</h4>
+                        <p>Assurance complète et suivi GPS en temps réel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!--notreEquipe-->
+<section class="team-section">
+  <div class="container">
+    <h2 class="section-title">Notre équipe</h2>
+
+    <!-- Première ligne (3 membres) -->
+    <div class="team-grid top-row">
+      <!-- Direction Générale -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://sdmntpritalynorth.oaiusercontent.com/files/00000000-0bc4-6246-b935-0752267a6130/raw?se=2025-09-09T13%3A18%3A35Z&sp=r&sv=2024-08-04&sr=b&scid=02799a0b-fed9-5539-8163-85fd9e906ef4&skoid=b32d65cd-c8f1-46fb-90df-c208671889d4&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-09T06%3A08%3A04Z&ske=2025-09-10T06%3A08%3A04Z&sks=b&skv=2024-08-04&sig=cwsrLNF7pvow0ldDNC5czXNz43nDF9SpsigfS01T1kU%3D"
+           alt="Ben Lahsen Fatima Zohra">
+          <div class="linkedin-overlay">
+            <a href="https://ma.linkedin.com/in/fatima-zohra-ben-lahsen-0b15b3216" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+              <!-- icone LinkedIn -->
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="member-info">
+          <h3>Ben Lahsen Fatima Zohra</h3>
+          <p class="position">Direction Générale</p>
+        </div>
+      </div>
+
+      <!-- Assistante de Direction -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://sdmntpritalynorth.oaiusercontent.com/files/00000000-0bc4-6246-b935-0752267a6130/raw?se=2025-09-13T09%3A44%3A53Z&sp=r&sv=2024-08-04&sr=b&scid=34e6d52d-686a-5a8b-a6c6-e110183596a6&skoid=82a3371f-2f6c-4f81-8a78-2701b362559b&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-13T06%3A39%3A53Z&ske=2025-09-14T06%3A39%3A53Z&sks=b&skv=2024-08-04&sig=VYlgheNm14FSLw6Z3u7rXgm1wlFRCfK8ckpSVTm%2B0qM%3D" alt="Hajji Hajar">
+          <div class="linkedin-overlay">
+            <a href="https://ma.linkedin.com/in/hajar-hajji-1b5a30205" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+              <!-- icone LinkedIn -->
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="member-info">
+          <h3>Hajji Hajar</h3>
+          <p class="position">Assistante de Direction</p>
+        </div>
+      </div>
+
+      <!-- Responsable système et conformité -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://via.placeholder.com/300x350/4A90E2/ffffff?text=Photo" alt="Laaouj Salma">
+          <div class="linkedin-overlay">
+            <a href="https://ma.linkedin.com/in/salma-laaouj-324b30207" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+              <!-- icone LinkedIn -->
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="member-info">
+          <h3>Laaouj Salma</h3>
+          <p class="position">Responsable système et conformité</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deuxième ligne (4 membres) -->
+    <div class="team-grid bottom-row">
+      <!-- Responsable de développement commercial -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://via.placeholder.com/300x350/4A90E2/ffffff?text=Photo" alt="Ben Lahsen Mohamed">
+          <div class="linkedin-overlay"><a href="https://uk.linkedin.com/in/lahcen-ben-mohamed-287563101" target="_blank" rel="noopener noreferrer" class="linkedin-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+        </div>
+        <div class="member-info">
+          <h3>Ben Lahsen Mohamed</h3>
+          <p class="position">Responsable de développement commercial</p>
+        </div>
+      </div>
+
+      <!-- Responsable d'Exploitation -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://via.placeholder.com/300x350/4A90E2/ffffff?text=Photo" alt="Ben Lahsen Jaafar">
+          <div class="linkedin-overlay"><a href="#" target="_blank" rel="noopener noreferrer" class="linkedin-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+        </div>
+        <div class="member-info">
+          <h3>Ben Lahsen Jaafar</h3>
+          <p class="position">Responsable d'Exploitation</p>
+        </div>
+      </div>
+
+      <!-- Responsable des Moyens Généraux -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://via.placeholder.com/300x350/4A90E2/ffffff?text=Photo" alt="Ben Lahsen Jaafar">
+          <div class="linkedin-overlay"><a href="#" target="_blank" rel="noopener noreferrer" class="linkedin-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+        </div>
+        <div class="member-info">
+          <h3>Ben Lahsen Jaafar</h3>
+          <p class="position">Responsable des Moyens Généraux</p>
+        </div>
+      </div>
+
+      <!-- Responsable administrative et financière -->
+      <div class="team-member">
+        <div class="member-photo">
+          <img src="https://via.placeholder.com/300x350/4A90E2/ffffff?text=Photo" alt="Ben Lahsen Fatima Zohra">
+          <div class="linkedin-overlay"><a href="#" target="_blank" rel="noopener noreferrer" class="linkedin-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div>
+        </div>
+        <div class="member-info">
+          <h3>Ben Lahsen Fatima Zohra</h3>
+          <p class="position">Responsable administrative et financière</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+    <section class="" id="">
+        <div class="">
+            <h2 class=""></h2>
+            <p class=""></p>
+            <div class="">
+                <div class="">
+                    <div class="">
+                        <div class=""><i class=""></i></div>
+                        <div class="">
+                            <strong></strong><br>
+                        </div>
+                    </div>
+                    <div class="">
+                        <div class=""><i class=""></i></div>
+                        <div class="">
+                        </div>
+                    </div>
+                    <div class="">
+                        <div class=""><i class=""></i></div>
+                        <div class="">
+                            <strong></strong><br>
+                        </div>
+                    </div>
+                    
+                    </div>
+                </div>
+                <form class="contact-form fade-in" action="" method="">
+                    
+                    
+            </div>
+        </div>
+    </section>
+
+    
+               
+
+<!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+            <img src="images/logoInterlogRemoved.png" class="footer-logo" alt="Interlog Trans Logo" >
+            <span class="logo-text"></span>                
+            <p>Interlog Trans est une entreprise spécialisée <br>dans les solutions logistiques innovantes pour <br>simplifier et optimiser vos transports et vos <br>livraisons.</p>
+                
+                <div class="social-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                    <a href="https://ma.linkedin.com/company/interlog-trans" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/interlog.trans/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+
+                <p class="contact-label">Visitez-nous</p>
+                <p><i class="fas fa-map-marker-alt"></i> GZENAYA-Route de Rabat Km 12 Lot  Zouhor  N° 9 TANGER, MAROC</p>
+
+                <p class="contact-label">Appelez-nous</p>
+                <p><i class="fas fa-phone"></i> +212 6 61 81 27 58 <br> +212 6 77 16 87 41</p>
+
+                <p class="contact-label">Écrivez-nous</p>
+                <p><i class="fas fa-envelope"></i> contact@interlogtrans.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 INTERLOG TRANS. Tous droits réservés. | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }       
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                alert('Merci pour votre demande ! Nous vous contacterons dans les plus brefs délais.');
+                this.reset();
+            } else {
+                alert('Veuillez remplir tous les champs obligatoires.');
+            }
+        });
+
+        // Header shadow on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        
+// Animation lettre par lettre
+const text = "TRANSPORT ROUTIER NATIONAL & INTERNATIONAL";
+const target = document.getElementById("animated-title");
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        target.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80); // Vitesse d'animation
+    }
+}
+window.addEventListener("DOMContentLoaded", typeWriter);
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const searchForm = document.querySelector('.search-container form');
+    
+    if (searchForm) {
+        searchForm.addEventListener('submit', function(e) {
+            const searchTerm = document.querySelector('.search-input').value.trim();
+            
+            if (searchTerm) {
+                // Redirection vers search.html avec le mot recherché
+                window.location.href = 'search.html?q=' + encodeURIComponent(searchTerm);
+            }
+        });
+    }
+});
+
+
+
+// Ajoutez cette animation CSS
+style.textContent = `
+@keyframes highlight {
+    0% { background-color: rgba(37, 99, 235, 0.1); }
+    100% { background-color: transparent; }
+}`;
+document.head.appendChild(style);
+
+
+
+</script>
+</body>
+</html> 

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats de recherche - Interlog Trans</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+
+         /* Header */
+        header {
+            
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 80px;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: none;
+            margin: 0 auto;
+            padding: 0.5rem 2rem;
+        }
+        .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.header-cta {
+    background-color: #172554;
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.header-cta:hover {
+    background-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+        .logo {
+            margin-right: auto;
+             padding-left: 0;
+             transform: translateX(-1rem);
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .logo img {
+             height: 70px; 
+            width: 70;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+    background: transparent; /* Supprime tout fond */
+    mix-blend-mode: multiply;
+    transform: scale(1.5);
+    margin-right: 15px;
+        }
+        .logo img:hover {
+    transform: scale(1.25); /* Effet de zoom au survol */
+}  
+ .logo-text {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #172554;
+            letter-spacing: -0.5px;
+            font-style: italic;
+            transition: transform 0.3s ease;
+            position: relative;
+            top: 5px; 
+        }
+        .logo:hover .logo-text {
+    transform: scale(1.15); /* Effet de zoom sur le texte au survol du logo */
+}
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+             color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem; 
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+
+        /* Styles pour la page de résultats */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+        }
+        
+        .search-results-container {
+            max-width: 1000px;
+            margin: 100px auto 50px;
+            padding: 20px;
+        }
+        
+        .search-header {
+            margin-bottom: 30px;
+        }
+        
+        .search-header h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+        
+        .search-form {
+            display: flex;
+            margin: 20px 0;
+        }
+        
+        .search-form input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+        }
+        
+        .search-form button {
+            padding: 12px 20px;
+            background: #172554;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .result-title {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        
+        .result-link {
+            color: #64748b;
+            font-size: 14px;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+  /*footer*/
+
+:root {
+    --dark-color: #2c3e50;
+    --primary-color: #5978b6;
+}
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        
+        
+        .footer-container .footer-column img {
+    height: 150px; 
+    width: auto;
+    margin-bottom: 1rem;
+}
+ .footer-column img {
+            height: 50px;
+            width: auto;
+            margin-bottom: 1rem;
+
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+         .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+  /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 0.8rem;
+            }
+        }
+
+        .footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #bdc3c7;
+    font-size: 0.9rem;
+}
+
+.contact-label {
+    font-size: 0.9rem;
+    font-weight: 1000;
+    color: white; 
+    margin-bottom: 0.2rem;
+}
+
+.footer-column p {
+    margin-bottom: 0.8rem;
+    color: #bdc3c7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-column p i {
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.footer-column img {
+    margin-bottom: 0.5rem;
+}
+
+.footer-column p.description {
+    margin-top: 0.5rem;
+}
+.footer-bottom a {
+    color: #ffffff; /* blanc pur */
+    text-decoration: none; /* enlever le soulignement */
+    transition: color 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: var(--primary-color); /* couleur principale au survol */
+}
+
+
+/* Styles améliorés pour les résultats */
+.results-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.results-header h2 {
+    color: #172554;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.result-item {
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-left: 4px solid #2563eb;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.result-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+}
+
+.result-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.result-title {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+}
+
+.result-title a {
+    color: #172554;
+    text-decoration: none;
+}
+
+.result-title a:hover {
+    color: #2563eb;
+}
+
+.result-snippet {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.highlight {
+    background-color: #ffeb3b;
+    padding: 0.1rem 0.2rem;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.result-link {
+    display: inline-flex;
+    align-items: center;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.result-link:hover {
+    text-decoration: underline;
+}
+
+.result-link i {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    color: #64748b;
+}
+
+.no-results i {
+    margin-bottom: 1rem;
+    color: #cbd5e1;
+}
+
+.no-results h3 {
+    color: #475569;
+    margin-bottom: 1rem;
+}
+
+/* Animation pour les résultats */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-item {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.result-item:nth-child(2) { animation-delay: 0.1s; }
+.result-item:nth-child(3) { animation-delay: 0.2s; }
+.result-item:nth-child(4) { animation-delay: 0.3s; }
+.result-item:nth-child(5) { animation-delay: 0.4s; }
+
+    </style>
+</head>
+<body>
+    
+    <!-- Inclure le même header que votre page principale -->
+    <div id="header-placeholder"></div>
+
+    <div class="search-results-container">
+        <div class="search-header">
+            <h1>Résultats de recherche</h1>
+        <form class="search-form" action="search.html" method="get">
+            <input type="text" name="q" placeholder="Rechercher..." value="">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        </div>
+        
+        <div id="search-results">
+            <!-- Les résultats seront affichés ici par JavaScript -->
+        </div>
+    </div>
+
+    <!-- Inclure le même footer que votre page principale -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Charger le header et footer
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger le header
+            fetch('services.html')
+                .then(response => response.text())
+                .then(data => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(data, 'text/html');
+                    const header = doc.querySelector('header');
+                    document.getElementById('header-placeholder').appendChild(header);
+                });
+            
+            // Charger le footer
+            fetch('interlog.html')
+                .then(response => response.text())
+                .then(data => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(data, 'text/html');
+                    const footer = doc.querySelector('footer');
+                    document.getElementById('footer-placeholder').appendChild(footer);
+                });
+            
+            // Traiter la recherche
+            processSearch();
+        });
+
+function processSearch() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const query = urlParams.get('q');
+    
+    if (!query) {
+        document.getElementById('search-results').innerHTML = 
+            '<div class="no-results">Veuillez entrer un terme de recherche.</div>';
+        return;
+    }
+    
+    // Définir les pages à rechercher
+    const pages = [
+        { url: 'interlog.html', title: 'Accueil' },
+        { url: 'services.html', title: 'Services' },
+        { url: 'À Propos.html', title: 'À Propos' },
+        { url: 'News.html', title: 'News' },
+        { url: 'contact.html', title: 'Contact' }
+    ];
+    
+    let results = [];
+    
+    // Rechercher dans chaque page
+    const searchPromises = pages.map(page => {
+        return fetch(page.url)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Rechercher dans les titres et le contenu
+                const pageTitle = doc.querySelector('title')?.textContent || page.title;
+                const headings = Array.from(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+                const contentElements = Array.from(doc.querySelectorAll('p, li, span, div'));
+                
+                const queryLower = query.toLowerCase();
+                
+                // Vérifier les titres
+                const titleMatches = headings.filter(heading => 
+                    heading.textContent.toLowerCase().includes(queryLower)
+                );
+                
+                // Vérifier le contenu
+                const contentMatches = contentElements.filter(element => 
+                    element.textContent.toLowerCase().includes(queryLower)
+                );
+                
+                if (titleMatches.length > 0 || contentMatches.length > 0) {
+                    // Créer un extrait avec contexte
+                    let bestMatch = null;
+                    let bestSnippet = '';
+                    
+                    // Priorité aux correspondances dans les titres
+                    if (titleMatches.length > 0) {
+                        bestMatch = titleMatches[0];
+                        bestSnippet = bestMatch.textContent;
+                    } 
+                    // Sinon prendre la première correspondance dans le contenu
+                    else if (contentMatches.length > 0) {
+                        bestMatch = contentMatches[0];
+                        const text = bestMatch.textContent;
+                        const index = text.toLowerCase().indexOf(queryLower);
+                        
+                        const start = Math.max(0, index - 60);
+                        const end = Math.min(text.length, index + query.length + 100);
+                        
+                        bestSnippet = (start > 0 ? '...' : '') + 
+                                      text.substring(start, end) + 
+                                      (end < text.length ? '...' : '');
+                    }
+                    
+                    // Mettre en évidence la recherche dans l'extrait
+                    bestSnippet = bestSnippet.replace(
+                        new RegExp(query, 'gi'), 
+                        match => `<mark class="highlight">${match}</mark>`
+                    );
+                    
+                    results.push({
+                        title: pageTitle,
+                        url: page.url,
+                        snippet: bestSnippet,
+                        pageTitle: page.title
+                    });
+                }
+            })
+            .catch(error => {
+                console.error(`Erreur lors du chargement de ${page.url}:`, error);
+            });
+    });
+    
+    // Afficher les résultats une fois toutes les pages analysées
+    Promise.all(searchPromises).then(() => {
+        displayResults(results, query);
+    });
+}
+        
+function displayResults(results, query) {
+    const resultsContainer = document.getElementById('search-results');
+    
+    if (results.length === 0) {
+        resultsContainer.innerHTML = `
+            <div class="no-results">
+                <i class="fas fa-search fa-3x"></i>
+                <h3>Aucun résultat trouvé pour "${query}"</h3>
+                <p>Vérifiez l'orthographe ou essayez d'autres termes de recherche.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = `
+        <div class="results-header">
+            <h2>${results.length} résultat(s) trouvé(s) pour "${query}"</h2>
+        </div>
+    `;
+    
+    results.forEach(result => {
+        html += `
+            <div class="result-item">
+                <div class="result-badge">${result.pageTitle}</div>
+                <h3 class="result-title">
+                    <a href="${result.url}">${result.title}</a>
+                </h3>
+                <div class="result-snippet">${result.snippet}</div>
+                <a href="${result.url}" class="result-link">Voir la page <i class="fas fa-arrow-right"></i></a>
+            </div>
+        `;
+    });
+    
+    resultsContainer.innerHTML = html;
+}
+    </script>
+</body>
+</html>
